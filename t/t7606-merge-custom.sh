@@ -59,9 +59,9 @@ test_expect_success 'merge c2 with a custom strategy' '
 	test_cmp head.old first-parent &&
 	test_cmp second-parent.expected second-parent &&
 	test_cmp tree.expected tree &&
-	test -f c0.c &&
+	test_path_is_file c0.c &&
 	grep c1c1 c1.c &&
-	test -f c2.c
+	test_path_is_file c2.c
 '
 
 test_expect_success 'trivial merge with custom strategy' '
@@ -85,9 +85,9 @@ test_expect_success 'trivial merge with custom strategy' '
 	test_cmp head.old first-parent &&
 	test_cmp second-parent.expected second-parent &&
 	test_cmp tree.expected tree &&
-	test -f c0.c &&
+	test_path_is_file c0.c &&
 	! test -e c1.c &&
-	test -f c3.c
+	test_path_is_file c3.c
 '
 
 test_done
